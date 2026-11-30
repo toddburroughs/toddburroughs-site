@@ -17,6 +17,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<script>
+/* If a picture in a row fails to load, try it once more, then fall back to its large file. */
+document.addEventListener('error', function (e) {
+  var im = e.target;
+  if (!im || im.tagName !== 'IMG' || !im.closest) return;
+  var a = im.closest('a.js-work');
+  if (!a) return;
+  var n = +(im.getAttribute('data-retry') || 0) + 1;
+  im.setAttribute('data-retry', n);
+  if (n === 1) im.src = im.getAttribute('src').split('?')[0] + '?r=1';
+  else if (n === 2) im.src = a.getAttribute('href');
+}, true);
+</script>
 </head>
 <body>
 <a class="skip" href="#paintings">Skip to the work</a>

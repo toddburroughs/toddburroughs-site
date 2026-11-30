@@ -9,6 +9,15 @@
     a.textContent = addr;
   });
 
+  // Focus outlines are for keyboard use. A tap or click hides them; Tab or an arrow key brings them back.
+  var root = document.documentElement;
+  ['pointerdown', 'touchstart'].forEach(function (type) {
+    window.addEventListener(type, function () { root.setAttribute('data-pointer', ''); }, { capture: true, passive: true });
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab' || (e.key && e.key.indexOf('Arrow') === 0)) root.removeAttribute('data-pointer');
+  }, true);
+
   // Rows: arrow buttons and arrow keys move the row sideways.
   document.querySelectorAll('.group').forEach(function (group) {
     var row = group.querySelector('.row');
